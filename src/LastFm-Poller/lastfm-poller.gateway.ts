@@ -75,7 +75,7 @@ export class LastFmPollerGateway
     /** Per-client debounce / retry state */
     private readonly clientState = new Map<any, ClientState>();
 
-    private readonly pollIntervalMs = 15_000;
+    private readonly pollIntervalMs = 60_000;
 
     constructor(
         private readonly authService: LastFmAuthService,

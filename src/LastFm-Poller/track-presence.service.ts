@@ -4,13 +4,15 @@ import { RedisService } from './redis.service';
 import { TrackInfo } from './lastfm-api.service';
 
 /**
- * TTL (seconds) on the user→track pointer key.
+ * TTL (seconds) applied to ALL track-related Redis keys
+ * (user pointer, listeners SET, meta HASH).
  *
- * Set to 90 s — slightly longer than the 30-second poll interval plus the
- * two confirmation retries (up to 60 s extra), so the key always expires
- * naturally if the WebSocket session dies unexpectedly.
+ * Set to 180 s — covers the 60-second poll interval × the two confirmation
+ * retries (up to 120 s) with a comfortable buffer, so keys always expire
+ * naturally if the service is force-killed while a track is in flight.
+ * Every successful poll refreshes the TTL, keeping active sessions alive.
  */
-const USER_TRACK_TTL_SECONDS = 60;
+const TRACK_TTL_SECONDS = 180;
 
 export interface TrackPresence {
     trackId: string;
@@ -61,11 +63,23 @@ export class TrackPresenceService {
             );
         }
 
+        // Store track in their personal history if it's a new play
+        if (prevTrackId !== trackId) {
+            const historyKey = this.userHistoryKey(userKey);
+            const trackJson = JSON.stringify(track);
+            // Remove the track if it already exists in the history (so we can move it to the front)
+            await redis.lrem(historyKey, 0, trackJson);
+            // Add to the front of the list
+            await redis.lpush(historyKey, trackJson);
+            // Keep exactly 10, removing the oldest if we go above 10
+            await redis.ltrim(historyKey, 0, 9);
+        }
+
         // Add user to the new track's listener set.
         await redis.sadd(this.listenersKey(trackId), userKey);
 
         // Refresh / set the user→track pointer with TTL.
-        await redis.set(userPointerKey, trackId, 'EX', USER_TRACK_TTL_SECONDS);
+        await redis.set(userPointerKey, trackId, 'EX', TRACK_TTL_SECONDS);
 
         // Persist track metadata (idempotent – safe to run every poll).
         await redis.hset(this.metaKey(trackId), {
@@ -75,6 +89,11 @@ export class TrackPresenceService {
             image: track.image,
             url: track.url,
         });
+
+        // Refresh TTL on the shared SET and HASH so they also expire if the
+        // service is killed mid-session. Active polls keep renewing the TTL.
+        await redis.expire(this.listenersKey(trackId), TRACK_TTL_SECONDS);
+        await redis.expire(this.metaKey(trackId), TRACK_TTL_SECONDS);
 
         const listenerCount = await redis.scard(this.listenersKey(trackId));
 
@@ -99,6 +118,19 @@ export class TrackPresenceService {
             this.logger.debug(
                 `[${userKey}] Removed from track set (${trackId})`,
             );
+
+            // If nobody is listening any more, clean up the track keys immediately
+            // rather than waiting for the TTL to expire.
+            const remaining = await redis.scard(this.listenersKey(trackId));
+            if (remaining === 0) {
+                await redis.del(
+                    this.listenersKey(trackId),
+                    this.metaKey(trackId),
+                );
+                this.logger.debug(
+                    `[${userKey}] Last listener left — deleted track keys for ${trackId}`,
+                );
+            }
         }
 
         await redis.del(userPointerKey);
@@ -116,6 +148,14 @@ export class TrackPresenceService {
      */
     async getListeners(trackId: string): Promise<string[]> {
         return this.redisService.getClient().smembers(this.listenersKey(trackId));
+    }
+
+    /**
+     * Returns the user's latest played tracks history (FIFO, up to 10 items).
+     */
+    async getHistory(userKey: string): Promise<TrackInfo[]> {
+        const history = await this.redisService.getClient().lrange(this.userHistoryKey(userKey), 0, -1);
+        return history.map(item => JSON.parse(item));
     }
 
     // ─────────────────────────────────────────────────────────────────────────
@@ -141,5 +181,9 @@ export class TrackPresenceService {
 
     private userPointerKey(userKey: string): string {
         return `user:${userKey}:track`;
+    }
+
+    private userHistoryKey(userKey: string): string {
+        return `user:${userKey}:history`;
     }
 }
