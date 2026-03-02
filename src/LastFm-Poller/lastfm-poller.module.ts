@@ -8,15 +8,15 @@ import { RedisService } from './redis.service';
 import { TrackPresenceService } from './track-presence.service';
 
 @Module({
-    imports: [HttpModule],
-    providers: [
-        DatabaseService,
-        LastFmAuthService,
-        LastFmApiService,
-        RedisService,
-        TrackPresenceService,
-        LastFmPollerGateway,
-    ],
-    exports: [DatabaseService, RedisService, TrackPresenceService],
+  imports: [HttpModule],
+  providers: [
+    DatabaseService,
+    LastFmAuthService,
+    LastFmApiService,
+    RedisService,
+    TrackPresenceService,
+    LastFmPollerGateway,
+  ],
+  exports: [DatabaseService, RedisService, TrackPresenceService],
 })
-export class LastFmPollerModule { }
+export class LastFmPollerModule {}

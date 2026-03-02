@@ -125,7 +125,9 @@ export class LastFmPollerGateway
             }
 
             // --- Step 3: Look up Last.fm session ---
-            const session = await this.authService.getSessionKey(tokenResult.username);
+            const session = await this.authService.getSessionKey(
+                tokenResult.username,
+            );
             if (!session) {
                 this.logger.warn(
                     `[${tokenResult.username}] Rejected: no Last.fm session`,
@@ -137,9 +139,7 @@ export class LastFmPollerGateway
             // Composite key used as the Redis set member: "alice_Ethiopia"
             const userKey = `${username}_${country}`;
 
-            this.logger.log(
-                `Client authenticated: ${userKey} (${clientIp})`,
-            );
+            this.logger.log(`Client authenticated: ${userKey} (${clientIp})`);
 
             // --- Step 4: Initialise per-client state ---
             this.clientState.set(client, {
@@ -199,7 +199,11 @@ export class LastFmPollerGateway
      * Starts periodic polling of the Last.fm API for a connected client.
      * Sends an initial poll immediately, then every `pollIntervalMs`.
      */
-    private startPolling(client: any, username: string, sessionKey: string): void {
+    private startPolling(
+        client: any,
+        username: string,
+        sessionKey: string,
+    ): void {
         // Immediate first poll
         this.pollAndSend(client, username, sessionKey);
 
@@ -245,7 +249,10 @@ export class LastFmPollerGateway
         sessionKey: string,
     ): Promise<void> {
         try {
-            const result = await this.lastFmApiService.fetchNowPlaying(username, sessionKey);
+            const result = await this.lastFmApiService.fetchNowPlaying(
+                username,
+                sessionKey,
+            );
             const state = this.clientState.get(client);
 
             // Client may have been removed before this async call resolved
@@ -264,9 +271,7 @@ export class LastFmPollerGateway
                     if (s) {
                         s.notPlayingRetries = 0;
                         s.cooldownTimer = null;
-                        this.logger.debug(
-                            `[${s.userKey}] 60-second cooldown elapsed`,
-                        );
+                        this.logger.debug(`[${s.userKey}] 60-second cooldown elapsed`);
                     }
                 }, PLAYING_COOLDOWN_MS);
 

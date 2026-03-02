@@ -115,18 +115,13 @@ export class TrackPresenceService {
 
         if (trackId) {
             await redis.srem(this.listenersKey(trackId), userKey);
-            this.logger.debug(
-                `[${userKey}] Removed from track set (${trackId})`,
-            );
+            this.logger.debug(`[${userKey}] Removed from track set (${trackId})`);
 
             // If nobody is listening any more, clean up the track keys immediately
             // rather than waiting for the TTL to expire.
             const remaining = await redis.scard(this.listenersKey(trackId));
             if (remaining === 0) {
-                await redis.del(
-                    this.listenersKey(trackId),
-                    this.metaKey(trackId),
-                );
+                await redis.del(this.listenersKey(trackId), this.metaKey(trackId));
                 this.logger.debug(
                     `[${userKey}] Last listener left — deleted track keys for ${trackId}`,
                 );
@@ -154,8 +149,10 @@ export class TrackPresenceService {
      * Returns the user's latest played tracks history (FIFO, up to 10 items).
      */
     async getHistory(userKey: string): Promise<TrackInfo[]> {
-        const history = await this.redisService.getClient().lrange(this.userHistoryKey(userKey), 0, -1);
-        return history.map(item => JSON.parse(item));
+        const history = await this.redisService
+            .getClient()
+            .lrange(this.userHistoryKey(userKey), 0, -1);
+        return history.map((item) => JSON.parse(item));
     }
 
     // ─────────────────────────────────────────────────────────────────────────

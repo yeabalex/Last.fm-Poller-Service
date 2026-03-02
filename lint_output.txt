@@ -1,0 +1,74 @@
+
+> spotify-poller-service@0.0.1 lint
+> eslint "{src,apps,libs,test}/**/*.ts" --fix
+
+
+C:\Users\user\Documents\projects\my-projects\What-Are-You-Listening\microservices\spotify-poller-service\src\LastFm-Poller\lastfm-api.service.ts
+  108:13  error  Unsafe assignment of an `any` value                   @typescript-eslint/no-unsafe-assignment
+  108:37  error  Unsafe member access .recenttracks on an `any` value  @typescript-eslint/no-unsafe-member-access
+  114:13  error  Unsafe assignment of an `any` value                   @typescript-eslint/no-unsafe-assignment
+  115:37  error  Unsafe member access ['@attr'] on an `any` value      @typescript-eslint/no-unsafe-member-access
+  122:13  error  Unsafe assignment of an `any` value                   @typescript-eslint/no-unsafe-assignment
+  123:18  error  Unsafe member access .image on an `any` value         @typescript-eslint/no-unsafe-member-access
+  128:9   error  Unsafe assignment of an `any` value                   @typescript-eslint/no-unsafe-assignment
+  128:24  error  Unsafe member access .name on an `any` value          @typescript-eslint/no-unsafe-member-access
+  129:9   error  Unsafe assignment of an `any` value                   @typescript-eslint/no-unsafe-assignment
+  129:26  error  Unsafe member access .artist on an `any` value        @typescript-eslint/no-unsafe-member-access
+  129:56  error  Unsafe member access .artist on an `any` value        @typescript-eslint/no-unsafe-member-access
+  130:9   error  Unsafe assignment of an `any` value                   @typescript-eslint/no-unsafe-assignment
+  130:25  error  Unsafe member access .album on an `any` value         @typescript-eslint/no-unsafe-member-access
+  130:54  error  Unsafe member access .album on an `any` value         @typescript-eslint/no-unsafe-member-access
+  132:9   error  Unsafe assignment of an `any` value                   @typescript-eslint/no-unsafe-assignment
+  132:23  error  Unsafe member access .url on an `any` value           @typescript-eslint/no-unsafe-member-access
+  138:63  error  Unsafe member access .message on an `any` value       @typescript-eslint/no-unsafe-member-access
+
+C:\Users\user\Documents\projects\my-projects\What-Are-You-Listening\microservices\spotify-poller-service\src\LastFm-Poller\lastfm-auth.service.ts
+  38:11  error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+  44:14  error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+  61:14  error  Unsafe assignment of an `any` value                  @typescript-eslint/no-unsafe-assignment
+  61:41  error  Unsafe member access .session_key on an `any` value  @typescript-eslint/no-unsafe-member-access
+
+C:\Users\user\Documents\projects\my-projects\What-Are-You-Listening\microservices\spotify-poller-service\src\LastFm-Poller\lastfm-poller.gateway.ts
+   91:13  error    '_server' is defined but never used                                                                                                                                 @typescript-eslint/no-unused-vars
+   96:11  error    Unsafe assignment of an `any` value                                                                                                                                 @typescript-eslint/no-unsafe-assignment
+  108:9   error    Unsafe call of an `any` typed value                                                                                                                                 @typescript-eslint/no-unsafe-call
+  108:16  error    Unsafe member access .close on an `any` value                                                                                                                       @typescript-eslint/no-unsafe-member-access
+  116:9   error    Unsafe call of an `any` typed value                                                                                                                                 @typescript-eslint/no-unsafe-call
+  116:16  error    Unsafe member access .close on an `any` value                                                                                                                       @typescript-eslint/no-unsafe-member-access
+  124:9   error    Unsafe call of an `any` typed value                                                                                                                                 @typescript-eslint/no-unsafe-call
+  124:16  error    Unsafe member access .close on an `any` value                                                                                                                       @typescript-eslint/no-unsafe-member-access
+  136:9   error    Unsafe call of an `any` typed value                                                                                                                                 @typescript-eslint/no-unsafe-call
+  136:16  error    Unsafe member access .close on an `any` value                                                                                                                       @typescript-eslint/no-unsafe-member-access
+  155:66  error    Unsafe member access .message on an `any` value                                                                                                                     @typescript-eslint/no-unsafe-member-access
+  156:7   error    Unsafe call of an `any` typed value                                                                                                                                 @typescript-eslint/no-unsafe-call
+  156:14  error    Unsafe member access .close on an `any` value                                                                                                                       @typescript-eslint/no-unsafe-member-access
+  209:5   warning  Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator  @typescript-eslint/no-floating-promises
+  212:18  error    Unsafe member access .readyState on an `any` value                                                                                                                  @typescript-eslint/no-unsafe-member-access
+  216:7   warning  Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator  @typescript-eslint/no-floating-promises
+  327:62  error    Unsafe member access .message on an `any` value                                                                                                                     @typescript-eslint/no-unsafe-member-access
+  343:16  error    Unsafe member access .readyState on an `any` value                                                                                                                  @typescript-eslint/no-unsafe-member-access
+  344:7   error    Unsafe call of an `any` typed value                                                                                                                                 @typescript-eslint/no-unsafe-call
+  344:14  error    Unsafe member access .send on an `any` value                                                                                                                        @typescript-eslint/no-unsafe-member-access
+
+C:\Users\user\Documents\projects\my-projects\What-Are-You-Listening\microservices\spotify-poller-service\src\LastFm-Poller\track-presence.service.ts
+  155:5   error  Unsafe return of a value of type `any[]`  @typescript-eslint/no-unsafe-return
+  155:34  error  Unsafe return of a value of type `any`    @typescript-eslint/no-unsafe-return
+
+C:\Users\user\Documents\projects\my-projects\What-Are-You-Listening\microservices\spotify-poller-service\src\main.ts
+  12:1  warning  Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator  @typescript-eslint/no-floating-promises
+
+C:\Users\user\Documents\projects\my-projects\What-Are-You-Listening\microservices\spotify-poller-service\src\shared\logger.service.ts
+  22:7   error  Unsafe assignment of an `any` value               @typescript-eslint/no-unsafe-assignment
+  22:22  error  Unsafe member access .message on an `any` value   @typescript-eslint/no-unsafe-member-access
+  23:7   error  Unsafe assignment of an `any` value               @typescript-eslint/no-unsafe-assignment
+  23:20  error  Unsafe member access .stack on an `any` value     @typescript-eslint/no-unsafe-member-access
+  24:7   error  Unsafe assignment of an `any` value               @typescript-eslint/no-unsafe-assignment
+  24:23  error  Unsafe member access .response on an `any` value  @typescript-eslint/no-unsafe-member-access
+  25:7   error  Unsafe assignment of an `any` value               @typescript-eslint/no-unsafe-assignment
+  25:21  error  Unsafe member access .response on an `any` value  @typescript-eslint/no-unsafe-member-access
+  29:13  error  Unsafe assignment of an `any` value               @typescript-eslint/no-unsafe-assignment
+  30:7   error  Unsafe call of an `any` typed value               @typescript-eslint/no-unsafe-call
+  30:20  error  Unsafe member access .push on an `any` value      @typescript-eslint/no-unsafe-member-access
+
+Γ£û 55 problems (52 errors, 3 warnings)
+

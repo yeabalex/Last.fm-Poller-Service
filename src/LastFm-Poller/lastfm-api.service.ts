@@ -38,7 +38,9 @@ export class LastFmApiService {
             this.logger.warn('LAST_FM_API_KEY is not set — API calls will fail');
         }
         if (!this.apiSecret) {
-            this.logger.warn('LAST_FM_SECRET is not set — API signature generation will fail');
+            this.logger.warn(
+                'LAST_FM_SECRET is not set — API signature generation will fail',
+            );
         }
     }
 
@@ -73,7 +75,10 @@ export class LastFmApiService {
      * @param username - The Last.fm username
      * @param sessionKey - The Last.fm session key (sk) for authenticated requests
      */
-    async fetchNowPlaying(username: string, sessionKey: string): Promise<NowPlayingResult> {
+    async fetchNowPlaying(
+        username: string,
+        sessionKey: string,
+    ): Promise<NowPlayingResult> {
         const params: Record<string, string> = {
             method: 'user.getRecentTracks',
             user: username,
@@ -89,15 +94,16 @@ export class LastFmApiService {
 
         // Build query string
         const queryString = Object.entries(params)
-            .map(([key, value]) => `${encodeURIComponent(key)}=${encodeURIComponent(value)}`)
+            .map(
+                ([key, value]) =>
+                    `${encodeURIComponent(key)}=${encodeURIComponent(value)}`,
+            )
             .join('&');
 
         const url = `http://ws.audioscrobbler.com/2.0/?${queryString}`;
 
         try {
-            const response = await firstValueFrom(
-                this.httpService.get(url),
-            );
+            const response = await firstValueFrom(this.httpService.get(url));
 
             const tracks = response.data?.recenttracks?.track;
 
